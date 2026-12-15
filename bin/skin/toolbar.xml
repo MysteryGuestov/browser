@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window size="800,36" caption="0,0,0,0" roundcorner="0,0">
+    <Font name="默认字体" size="12" bold="false" default="true"/>
+
+    <!-- 书签工具栏背景：与导航栏同色的 Edge 浅色（纯白） -->
+    <VerticalLayout bkcolor="#FFFFFFFF" bordersize="1" bordercolor="#FFE0E0E0">
+        <HorizontalLayout inset="8,4,8,4" childpadding="4" valign="center">
+
+            <!-- 百度 -->
+            <Button name="btn_baidu"
+                    text="百度"
+                    width="64" height="26"
+                    textcolor="#FF202020"
+                    bkcolor="#FFFFFFFF"
+                    hotbkcolor="#FFEAEAEA"
+                    pushedbkcolor="#FFDDDDDD"
+                    roundcorner="4,4"
+                    valign="center"/>
+
+            <!-- 必应 -->
+            <Button name="btn_bing"
+                    text="必应"
+                    width="64" height="26"
+                    textcolor="#FF202020"
+                    bkcolor="#FFFFFFFF"
+                    hotbkcolor="#FFEAEAEA"
+                    pushedbkcolor="#FFDDDDDD"
+                    roundcorner="4,4"
+                    valign="center"/>
+
+            <!-- GitHub -->
+            <Button name="btn_github"
+                    text="GitHub"
+                    width="64" height="26"
+                    textcolor="#FF202020"
+                    bkcolor="#FFFFFFFF"
+                    hotbkcolor="#FFEAEAEA"
+                    pushedbkcolor="#FFDDDDDD"
+                    roundcorner="4,4"
+                    valign="center"/>
+
+            <!-- 占位 -->
+            <Control />
+
+            <!-- 右侧状态 -->
+            <Label name="lbl_status" text="就绪" textcolor="#FF888888"
+                   width="100" textalign="right" valign="center"/>
+        </HorizontalLayout>
+    </VerticalLayout>
+</Window>

@@ -1,0 +1,8 @@
+/build/
+/build_libs/
+/build_test/
+/DawnCache/
+/GPUCache/
+/symbols/
+/.qtcreator/
+*.log

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window size="400,300" caption="0,0,0,32" roundcorner="0,0" mininfo="300,200">
+    <Font name="标题字体" size="14" bold="true"/>
+    <Font name="默认字体" size="12" bold="false" default="true"/>
+
+    <!-- 主窗口布局（演示用，实际主窗口由 Qt 管理） -->
+    <VerticalLayout bkcolor="#FFFFFFFF">
+
+        <!-- 标题栏 -->
+        <HorizontalLayout height="32" bkcolor="#FF2B2B2B">
+            <Label text="QCefDui 浏览器" textcolor="#FFFFFFFF"
+                   font="标题字体" inset="10,0,0,0" width="200" valign="center"/>
+            <Control/>
+            <Button name="btn_min" text="−" width="40" height="32"
+                    textcolor="#FFFFFFFF" bkcolor="#FF2B2B2B"
+                    hotbkcolor="#FF3C3C3C"/>
+            <Button name="btn_max" text="□" width="40" height="32"
+                    textcolor="#FFFFFFFF" bkcolor="#FF2B2B2B"
+                    hotbkcolor="#FF3C3C3C"/>
+            <Button name="btn_close" text="✕" width="40" height="32"
+                    textcolor="#FFFFFFFF" bkcolor="#FF2B2B2B"
+                    hotbkcolor="#FFE81123"/>
+        </HorizontalLayout>
+
+        <!-- 内容占位 -->
+        <VerticalLayout bkcolor="#FFF5F5F5">
+            <Label text="内容区域" textcolor="#FF999999"
+                   textalign="center" valign="center"/>
+        </VerticalLayout>
+
+        <!-- 状态栏 -->
+        <HorizontalLayout height="24" bkcolor="#FFE0E0E0">
+            <Label name="status_text" text="就绪" textcolor="#FF666666"
+                   inset="8,0,0,0" valign="center"/>
+        </HorizontalLayout>
+
+    </VerticalLayout>
+</Window>
