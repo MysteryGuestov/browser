@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     天际快车浏览器 - Edge 风格整窗顶部皮肤（标签栏 + 导航栏 + 书签栏）
+     严格对齐 Microsoft Edge 视觉设计：
+     - Row 1 (37px): 标签操作菜单 + 胶囊卡片标签页 + 新建按钮 + 窗口控制按钮
+     - 分隔线 1 (1px): 柔和分界线 #FFD6C9B3
+     - Row 2 (41px): 圆形导航按钮 + 醒目高亮蓝边药丸地址栏 + 工具栏图标 + 聊天(Copilot)
+     - 分隔线 2 (1px): 柔和分界线 #FFD6C9B3
+     - Row 3 (31px): 收藏夹图标 + 各类丰富书签 + 其他收藏夹
+     - 底部边框 (1px): 醒目底部分割线 #FFC2B59D，清晰界定工具栏与网页内容
+     注意：本解析器要求自闭合标签 "/>" 前必须带空格
+     ============================================================ -->
+<Window size="800,112" caption="0,0,0,0" roundcorner="0,0">
+    <!-- 字体定义 -->
+    <Font id="0" name="Microsoft YaHei UI" size="13" default="true" />
+    <Font id="1" name="Segoe MDL2 Assets" size="12" />
+    <Font id="2" name="Microsoft YaHei UI" size="15" />
+    <Font id="3" name="Microsoft YaHei UI" size="12" />
+    <Font id="4" name="Segoe MDL2 Assets" size="11" />
+
+    <VerticalLayout bkcolor="#FFEBD19F">
+
+        <!-- ============ 第一行：标签栏 + 窗口按钮（38px，Edge暖金麦色 #FFEBD19F，底部带1px细分割线） ============ -->
+        <HorizontalLayout name="row_tabs" height="38" inset="6,0,0,0" childpadding="4"
+                           bordersize="0,0,0,1" bordercolor="#FFD0B684"
+                           childvalign="vcenter" bkcolor="#FFEBD19F">
+
+            <!-- 动态标签容器：DuiChromeBar 在运行时向这里添加标签 -->
+            <HorizontalLayout name="tabs_layout" childpadding="4" childvalign="bottom" valign="bottom" />
+
+            <!-- 新建标签按钮 "+"（仿 Edge：圆角微矩形、Segoe MDL2 纯正加号、垂直居中对齐） -->
+            <Button name="btn_new_tab" font="1" width="28" height="28"
+                    textcolor="#FF202020" hottextcolor="#FF000000" pushedtextcolor="#FF000000"
+                    bkcolor="#00000000"
+                    hotbkcolor="#FFDFBF86" pushedbkcolor="#FFCCA865"
+                    borderround="6,6" align="center" />
+
+            <!-- 弹簧空白区：双击最大化，拖动移动窗口 -->
+            <Control name="spacer_tabs" />
+
+            <!-- 窗口控制三按钮（贴顶满高无缝放置，0间隙，完美贴合 Edge 视觉交互） -->
+            <HorizontalLayout name="window_controls" width="138" height="38" childpadding="0" valign="top">
+                <Button name="btn_min" font="4" width="46" height="38"
+                        textcolor="#FF202020" hottextcolor="#FF000000" pushedtextcolor="#FF000000"
+                        bkcolor="#00000000"
+                        hotbkcolor="#FFDFBF86" pushedbkcolor="#FFCCA865"
+                        align="center" valign="center" />
+                <Button name="btn_max" font="4" width="46" height="38"
+                        textcolor="#FF202020" hottextcolor="#FF000000" pushedtextcolor="#FF000000"
+                        bkcolor="#00000000"
+                        hotbkcolor="#FFDFBF86" pushedbkcolor="#FFCCA865"
+                        align="center" valign="center" />
+                <Button name="btn_close" font="4" width="46" height="38"
+                        textcolor="#FF202020" hottextcolor="#FFFFFFFF" pushedtextcolor="#FFFFFFFF"
+                        bkcolor="#00000000"
+                        hotbkcolor="#FFE81123" pushedbkcolor="#FFC42B1C"
+                        align="center" valign="center" />
+            </HorizontalLayout>
+        </HorizontalLayout>
+
+        <!-- ============ 第二行：导航按钮 + 药丸地址栏 + 工具栏（41px，纯净白，与活动标签浑然一体） ============ -->
+        <HorizontalLayout name="row_nav" height="41" inset="10,4,10,4" childpadding="4"
+                           childvalign="vcenter" bkcolor="#FFFFFFFF">
+            <Button name="btn_back" font="1" width="32" height="32"
+                    textcolor="#FF3B3B3B" disabledtextcolor="#FFB8AEA0"
+                    hotbkcolor="#FFEBE1D0" pushedbkcolor="#FFE0D6C4"
+                    borderround="32,32" valign="center" />
+            <Button name="btn_forward" font="1" width="32" height="32"
+                    textcolor="#FF3B3B3B" disabledtextcolor="#FFB8AEA0"
+                    hotbkcolor="#FFEBE1D0" pushedbkcolor="#FFE0D6C4"
+                    borderround="32,32" valign="center" />
+            <Button name="btn_reload" font="1" width="32" height="32"
+                    textcolor="#FF3B3B3B" disabledtextcolor="#FFB8AEA0"
+                    hotbkcolor="#FFEBE1D0" pushedbkcolor="#FFE0D6C4"
+                    borderround="32,32" valign="center" />
+            <Button name="btn_home" font="1" width="32" height="32"
+                    textcolor="#FF3B3B3B"
+                    hotbkcolor="#FFEBE1D0" pushedbkcolor="#FFE0D6C4"
+                    borderround="32,32" valign="center" />
+
+            <!-- 地址栏药丸胶囊容器 (Edge 经典温润软灰胶囊：1px柔和细边框、全半圆弧度 borderround="32,32"、内部元素绝对垂直居中) -->
+            <HorizontalLayout name="address_box" height="32"
+                               bordersize="1" bordercolor="#FFC5C1B7" borderround="32,32"
+                               bkcolor="#FFDDD8CD" inset="14,0,10,0" childpadding="8"
+                               childvalign="vcenter" valign="center">
+                <!-- 放大镜搜索图标（低饱和深灰 #FF655E59，与 Edge 原版完全一致） -->
+                <Label name="icon_search" font="1" width="16" height="16"
+                       textcolor="#FF655E59" align="center" />
+                <!-- 地址/搜索编辑框（微灰底色融合，无边框，高度22px） -->
+                <Edit name="edit_address" font="0" height="22"
+                      textcolor="#FF1F1F1F" bkcolor="#FFDDD8CD" nativebkcolor="#FFDDD8CD"
+                      bordersize="0" />
+                <!-- 收藏星号按钮 -->
+                <Button name="btn_fav_star" font="1" width="24" height="24"
+                        textcolor="#FF655E59" hottextcolor="#FF0F6CBD"
+                        bkcolor="#00000000" hotbkcolor="#FFD4CEC2" pushedbkcolor="#FFC8C1B4"
+                        borderround="24,24" align="center" />
+            </HorizontalLayout>
+
+        </HorizontalLayout>
+
+        <!-- 导航栏与书签栏之间的 1px 分割线 -->
+        <Control name="div_nav" height="1" bkcolor="#FFC8BBA4" />
+
+        <!-- ============ 第三行：书签栏（31px，暖白） ============ -->
+        <HorizontalLayout name="row_bookmarks" height="31" inset="10,2,10,2" childpadding="2"
+                          bkcolor="#FFFAF5EA">
+            <!-- 动态书签容器：用户收藏之后的网页添加在这里 -->
+            <HorizontalLayout name="bookmarks_layout" childpadding="3" childvalign="vcenter" valign="center" />
+
+            <Control name="spacer_bm" />
+        </HorizontalLayout>
+
+        <!-- 书签栏与网页内容之间的醒目底部分割线（高对比度，清晰分界） -->
+        <Control name="div_bottom" height="1" bkcolor="#FFA89880" />
+
+    </VerticalLayout>
+</Window>
